@@ -80,6 +80,17 @@ if (strlen($_SESSION['alogin']) == 0) {
 		$crashcensor = $_POST['crashcensor'];
 		$leatherseats = $_POST['leatherseats'];
 
+		// Validate uploaded image file extensions before storing
+		$allowedexts = array("jpg", "jpeg", "png", "gif", "webp");
+		$uploadedfiles = array($_FILES["img1"], $_FILES["img2"], $_FILES["img3"], $_FILES["img4"], $_FILES["img5"]);
+		foreach ($uploadedfiles as $uploadedfile) {
+			if ($uploadedfile["name"] !== "" && !in_array(strtolower(pathinfo($uploadedfile["name"], PATHINFO_EXTENSION)), $allowedexts, true)) {
+				$msg = "Invalid image file type";
+				header("location:post-avehicle.php");
+				exit;
+			}
+		}
+
 		// Move Uploaded Files
 		move_uploaded_file($_FILES["img1"]["tmp_name"], "img/vehicleimages/" . $_FILES["img1"]["name"]);
 		move_uploaded_file($_FILES["img2"]["tmp_name"], "img/vehicleimages/" . $_FILES["img2"]["name"]);
